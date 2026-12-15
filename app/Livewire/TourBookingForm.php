@@ -7,6 +7,7 @@ use App\Models\TourPackage;
 use App\Models\TourPriceTier;
 use App\Models\WhatsappTemplate;
 use App\Settings\GeneralSettings;
+use App\Support\TourPricingPayload;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Livewire\Attributes\Computed;
@@ -70,6 +71,24 @@ class TourBookingForm extends Component
     public function formattedTotal(): ?string
     {
         return $this->selectedPriceTier?->formattedTotalForPax((int) $this->pax);
+    }
+
+    #[Computed]
+    public function pricingPayload(): array
+    {
+        return TourPricingPayload::forPackage($this->package);
+    }
+
+    public function decrementPax(): void
+    {
+        $current = ctype_digit($this->pax) ? (int) $this->pax : 1;
+        $this->pax = (string) max(1, min(1000, $current - 1));
+    }
+
+    public function incrementPax(): void
+    {
+        $current = ctype_digit($this->pax) ? (int) $this->pax : 1;
+        $this->pax = (string) max(1, min(1000, $current + 1));
     }
 
     public function submit(): void
@@ -139,6 +158,20 @@ class TourBookingForm extends Component
                     ->where('tour_package_id', $this->packageId),
             ],
             'notes' => ['nullable', 'string', 'max:1000'],
+        ];
+    }
+
+    /** @return array<string, string> */
+    protected function validationAttributes(): array
+    {
+        return [
+            'customerName' => __('frontend.tour.booking.form.name'),
+            'whatsappNumber' => __('frontend.tour.booking.form.whatsapp'),
+            'email' => __('frontend.tour.booking.form.email'),
+            'departureDate' => __('frontend.tour.booking.form.departure_date'),
+            'pax' => __('frontend.tour.booking.form.pax'),
+            'selectedTierId' => __('frontend.tour.booking.form.tier'),
+            'notes' => __('frontend.tour.booking.form.notes'),
         ];
     }
 

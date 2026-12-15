@@ -147,3 +147,28 @@ it('keeps the user on the booking form when whatsapp is unavailable', function (
         ->call('submit')
         ->assertHasErrors(['service']);
 });
+
+it('updates pax via stepper actions and uses localized validation attribute labels', function () {
+    app()->setLocale('en');
+    $package = createBookingPackage();
+
+    Livewire::test(TourBookingForm::class, [
+        'package' => $package,
+        'initialPax' => 3,
+    ])
+        ->assertSet('pax', '3')
+        ->assertSee('Rp 7.500.000')
+        ->call('incrementPax')
+        ->assertSet('pax', '4')
+        ->assertSee('Rp 8.000.000')
+        ->call('decrementPax')
+        ->assertSet('pax', '3')
+        ->assertSee('Rp 7.500.000')
+        ->set('customerName', '')
+        ->set('whatsappNumber', '')
+        ->call('submit')
+        ->assertHasErrors(['customerName', 'whatsappNumber'])
+        ->assertSee(__('frontend.tour.booking.form.name'))
+        ->assertDontSee('customer name')
+        ->assertDontSee('whatsapp number');
+});

@@ -6,6 +6,7 @@ use App\Models\PackageTier;
 use App\Models\TourPackage;
 use App\Models\TourPriceTier;
 use App\Settings\GeneralSettings;
+use App\Support\TourPricingPayload;
 use Illuminate\View\View;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
@@ -55,6 +56,22 @@ class TourPackageCalculator extends Component
     public function formattedTotal(): ?string
     {
         return $this->selectedPriceTier?->formattedTotalForPax((int) $this->pax);
+    }
+
+    #[Computed]
+    public function pricingPayload(): array
+    {
+        return TourPricingPayload::forPackage($this->package);
+    }
+
+    #[Computed]
+    public function bookingBaseUrl(): string
+    {
+        return route('tour.package.booking', [
+            'locale' => app()->getLocale(),
+            'tour' => $this->package->tour->localizedSlug(),
+            'package' => $this->package->localizedSlug(),
+        ]);
     }
 
     #[Computed]

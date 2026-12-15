@@ -5,20 +5,23 @@
 @endphp
 
 <x-layouts::app :title="$seoTitle" :meta-description="$seoDescription" robots="noindex, follow" :show-floating-whatsapp="false" :$canonicalUrl :$alternateUrls breadcrumb-name="tour.package.booking" :breadcrumb-parameters="[$locale, $tour, $package]">
-    <article class="bg-white">
-        <header class="border-b border-slate-100 bg-slate-50">
-            <div class="mx-auto max-w-7xl px-4 pb-10 sm:px-6 sm:pb-12 lg:px-8">
-                <x-ui.breadcrumbs name="tour.package.booking" :parameters="[$locale, $tour, $package]" class="mb-6" />
+    <article class="bg-ota-canvas">
+        <header class="border-b border-ota-border bg-ota-surface">
+            <div class="mx-auto max-w-7xl px-4 pt-4 pb-7 sm:px-6 sm:pt-5 sm:pb-9 lg:px-8">
+                <x-ui.breadcrumbs name="tour.package.booking" :parameters="[$locale, $tour, $package]" class="mb-4" />
 
                 <div class="max-w-3xl">
-                    <p class="text-sm font-semibold uppercase text-blue-600">{{ __('frontend.tour.booking.eyebrow') }}</p>
-                    <h1 class="mt-3 text-3xl font-extrabold text-balance text-slate-900 sm:text-4xl lg:text-5xl">{{ __('frontend.tour.booking.title') }}</h1>
-                    <p class="mt-4 max-w-2xl text-base leading-8 text-slate-600">{{ __('frontend.tour.booking.description') }}</p>
+                    <h1 class="text-2xl font-extrabold tracking-tight text-balance text-ota-ink sm:text-3xl">
+                        {{ __('frontend.tour.booking.title') }}
+                    </h1>
+                    <p class="mt-2 max-w-2xl text-sm leading-6 text-ota-body sm:text-base">
+                        {{ __('frontend.tour.booking.description') }}
+                    </p>
                 </div>
             </div>
         </header>
 
-        <section class="py-12 sm:py-14" aria-label="{{ __('frontend.tour.booking.form_label') }}">
+        <section class="py-8 sm:py-10" aria-label="{{ __('frontend.tour.booking.form_label') }}">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <livewire:tour-booking-form :$package :$initialTierId :$initialPax />
             </div>
