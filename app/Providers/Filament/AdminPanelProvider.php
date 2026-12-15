@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use AchyutN\FilamentLogViewer\FilamentLogViewer;
+use App\Filament\Pages\Auth\Login;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -11,6 +12,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -31,14 +33,20 @@ class AdminPanelProvider extends PanelProvider
             ->favicon(asset('images/favicon.png'))
             ->brandLogo(asset('images/logo-baharsyah-jelajah.webp'))
             ->brandLogoHeight('2.5rem')
+            ->font('Plus Jakarta Sans')
             ->darkMode(false)
             ->sidebarCollapsibleOnDesktop()
             ->unsavedChangesAlerts()
-            ->login()
+            ->login(Login::class)
             ->databaseNotifications()
             ->colors([
-                'primary' => Color::Violet,
+                'primary' => Color::hex('#4f5bd5'),
             ])
+            ->renderHook(
+                PanelsRenderHook::STYLES_AFTER,
+                fn (): string => view('filament.pages.auth.login-styles')->render(),
+                scopes: Login::class,
+            )
             ->navigationGroups([
                 'Manajemen Tur',
                 'Layanan Umrah',
