@@ -20,6 +20,26 @@
     --color-umrah-gold-light: #f4d675;
     --color-umrah-ink: #171717;
     --color-umrah-paper: #fafaf9;
+
+    /* Design System v2.0 Tokens */
+    --color-ota-canvas: #f5f7fa;
+    --color-ota-surface: #ffffff;
+    --color-ota-subtle: #edf1f7;
+    --color-ota-ink: #0f294d;
+    --color-ota-body: #455873;
+    --color-ota-muted: #6b7a90;
+    --color-ota-border: #e5e9f0;
+
+    --color-travel-primary: #4f5bd5;
+    --color-travel-primary-hover: #3d48b8;
+    --color-travel-tint: #eef0fd;
+    --color-travel-secondary: #1698a0;
+    --color-travel-aqua-tint: #e6f7f8;
+
+    --color-umrah-primary: #1f1f1f;
+    --color-umrah-gold-bright: #ffc000;
+    --color-umrah-gold-text: #b38600;
+    --color-umrah-gold-tint: #fff8db;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));

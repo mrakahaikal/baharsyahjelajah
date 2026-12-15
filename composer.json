@@ -19,6 +19,7 @@
         "laravel/tinker": "^3.0",
         "livewire/blaze": "^1.0",
         "mallardduck/blade-lucide-icons": "^1.26",
+        "secondnetwork/blade-tabler-icons": "^3.57",
         "solution-forest/filament-translate-field": "^3.0",
         "spatie/laravel-settings": "^3.8",
         "spatie/laravel-sitemap": "^8.1",

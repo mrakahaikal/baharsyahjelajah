@@ -1,68 +1,67 @@
 @props(['locale', 'menuCountries', 'menuDestinations'])
 
-<div id="country-mega-menu"
-     x-show="countryMenuOpen"
-     x-cloak
-     @focusin="countryMenuOpen = true"
-     @mouseenter="countryMenuOpen = true"
-     @mouseleave="countryMenuOpen = false"
-     x-transition:enter="transition ease-out duration-200"
-     x-transition:enter-start="opacity-0 -translate-y-2"
-     x-transition:enter-end="opacity-100 translate-y-0"
-     x-transition:leave="transition ease-in duration-150"
-     x-transition:leave-start="opacity-100 translate-y-0"
-     x-transition:leave-end="opacity-0 -translate-y-2"
-     class="absolute top-full mx-auto left-0 right-0 max-w-5xl pt-3 z-40"
-     role="menu"
-     aria-label="Country menu">
-    <div class="bg-white/95 backdrop-blur-md border border-slate-200/50 shadow-2xl rounded-2xl py-7 px-8">
-        <div class="grid grid-cols-12 gap-8">
-            <!-- Left Column: Featured Countries -->
-            <div class="col-span-8 border-r border-slate-100 pr-8">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="flex items-center gap-2">
-                        <div class="grid h-7 w-7 place-items-center rounded-lg bg-blue-50 text-blue-600">
-                            <x-lucide-globe class="h-4 w-4" aria-hidden="true" />
-                        </div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">{{ __('frontend.header.country-mega-menu.featured-label') }}</h3>
-                    </div>
-                    <a href="{{ route('country.index', ['locale' => $locale]) }}" class="text-xs font-bold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 rounded-md" role="menuitem">
-                        {{ __('frontend.header.country-mega-menu.trailing-link') }}
-                        <x-lucide-arrow-right class="h-3.5 w-3.5" aria-hidden="true" />
+<div
+    id="country-mega-menu"
+    x-show="countryMenuOpen"
+    x-cloak
+    @focusin="countryMenuOpen = true"
+    @mouseenter="countryMenuOpen = true"
+    @mouseleave="countryMenuOpen = false"
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="opacity-0 -translate-y-2"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="opacity-100 translate-y-0"
+    x-transition:leave-end="opacity-0 -translate-y-2"
+    class="absolute left-0 right-0 top-full z-40 mx-auto max-w-5xl pt-2"
+    role="menu"
+    aria-label="Country menu"
+>
+    <div class="rounded-xl border border-ota-border bg-ota-surface px-7 py-6 shadow-xl">
+        <div class="grid grid-cols-12 gap-7">
+            <div class="col-span-8 border-r border-ota-border pr-7">
+                <div class="mb-3.5 flex items-center justify-between">
+                    <h3 class="text-xs font-bold text-ota-muted">{{ __('frontend.header.country-mega-menu.featured-label') }}</h3>
+                    <a href="{{ route('country.index', ['locale' => $locale]) }}" class="inline-flex items-center gap-1 rounded-md text-xs font-bold text-travel-primary hover:text-travel-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-travel-primary" role="menuitem">
+                        <span>{{ __('frontend.header.country-mega-menu.trailing-link') }}</span>
+                        <x-tabler-arrow-right class="size-3.5" aria-hidden="true" />
                     </a>
                 </div>
 
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-2 gap-3.5">
                     @foreach($menuCountries as $country)
-                        <a href="{{ route('country.show', ['locale' => $locale, 'country' => $country]) }}"
-                           class="group relative overflow-hidden rounded-xl border border-slate-200/80 bg-slate-900 p-4 transition-all duration-300 hover:shadow-lg hover:border-blue-400/50" role="menuitem">
-                            <img src="{{ $country->cover_url }}" alt="{{ $country->name }}" width="400" height="200" class="absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-500 group-hover:scale-105">
-                            <div class="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/50 to-slate-950/20"></div>
+                        <a
+                            href="{{ route('country.show', ['locale' => $locale, 'country' => $country]) }}"
+                            class="group relative overflow-hidden rounded-xl border border-ota-border bg-ota-ink p-4 transition-all duration-300 hover:border-travel-primary/50 hover:shadow-md"
+                            role="menuitem"
+                        >
+                            <img src="{{ $country->cover_url }}" alt="{{ $country->name }}" width="400" height="200" class="absolute inset-0 h-full w-full object-cover opacity-45 transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-linear-to-t from-ota-ink/90 via-ota-ink/45 to-ota-ink/20"></div>
 
-                            <div class="relative flex flex-col justify-between h-22">
+                            <div class="relative flex h-22 flex-col justify-between">
                                 <div class="flex items-center justify-between">
                                     @if($country->flag_url)
-                                        <img src="{{ $country->flag_url }}" alt="" class="h-4 w-6 rounded-xs object-cover border border-white/20 shadow-xs">
+                                        <img src="{{ $country->flag_url }}" alt="" class="h-4 w-6 rounded-xs border border-white/20 object-cover shadow-xs">
                                     @else
-                                        <span class="text-xs font-black tracking-wider text-white/80 uppercase">{{ $country->iso_alpha_2 }}</span>
+                                        <span class="text-xs font-black uppercase tracking-wider text-white/85">{{ $country->iso_alpha_2 }}</span>
                                     @endif
 
                                     @if($country->is_featured)
-                                        <span class="rounded-full bg-amber-400/90 px-2 py-0.5 text-[10px] font-extrabold text-slate-950 shadow-xs">Pilihan</span>
+                                        <span class="rounded-md bg-umrah-gold-bright px-2 py-0.5 text-[10px] font-bold text-umrah-primary">Pilihan</span>
                                     @endif
                                 </div>
 
                                 <div>
-                                    <h4 class="text-base font-extrabold text-white group-hover:text-blue-300 transition-colors">{{ $country->name }}</h4>
-                                    <div class="mt-1 flex flex-wrap items-center gap-2 text-[11px] font-medium text-slate-300">
+                                    <h4 class="text-base font-extrabold text-white transition-colors group-hover:text-travel-tint">{{ $country->name }}</h4>
+                                    <div class="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] font-medium text-white/80">
                                         @if(($country->tour_packages_count ?? 0) > 0)
                                             <span>{{ $country->tour_packages_count }} Tour</span>
                                         @endif
                                         @if(($country->umrah_packages_count ?? 0) > 0)
-                                            <span>• {{ $country->umrah_packages_count }} Umrah</span>
+                                            <span>· {{ $country->umrah_packages_count }} Umrah</span>
                                         @endif
                                         @if(($country->visa_services_count ?? 0) > 0)
-                                            <span>• {{ $country->visa_services_count }} Visa</span>
+                                            <span>· {{ $country->visa_services_count }} Visa</span>
                                         @endif
                                     </div>
                                 </div>
@@ -72,46 +71,42 @@
                 </div>
             </div>
 
-            <!-- Right Column: Random Tourist Destinations -->
             <div class="col-span-4 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="flex items-center gap-2">
-                            <div class="grid h-7 w-7 place-items-center rounded-lg bg-emerald-50 text-emerald-600">
-                                <x-lucide-map-pin class="h-4 w-4" aria-hidden="true" />
-                            </div>
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">{{ __('frontend.mega_menu.popular_destinations') }}</h3>
-                        </div>
-                    </div>
+                    <h3 class="mb-3.5 text-xs font-bold text-ota-muted">{{ __('frontend.mega_menu.popular_destinations') }}</h3>
 
-                    <div class="space-y-3">
+                    <div class="space-y-2.5">
                         @foreach($menuDestinations as $destination)
-                            <a href="{{ route('destination.show', ['locale' => $locale, 'destination' => $destination]) }}"
-                               class="group flex items-center gap-3 rounded-xl border border-slate-100 p-2.5 hover:bg-slate-50 hover:border-slate-200 transition-all" role="menuitem">
+                            <a
+                                href="{{ route('destination.show', ['locale' => $locale, 'destination' => $destination]) }}"
+                                class="group flex items-center gap-3 rounded-lg border border-ota-border p-2.5 transition-colors hover:border-travel-primary/30 hover:bg-ota-canvas"
+                                role="menuitem"
+                            >
                                 @if($destination->cover_url)
-                                    <img src="{{ $destination->cover_url }}" alt="{{ $destination->name }}" class="h-12 w-14 rounded-lg object-cover shrink-0">
+                                    <img src="{{ $destination->cover_url }}" alt="{{ $destination->name }}" class="h-11 w-13 shrink-0 rounded-md object-cover">
                                 @else
-                                    <div class="grid h-12 w-14 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-400">
-                                        <x-lucide-compass class="h-5 w-5" aria-hidden="true" />
+                                    <div class="grid h-11 w-13 shrink-0 place-items-center rounded-md bg-ota-subtle text-ota-muted">
+                                        <x-tabler-compass class="size-5" aria-hidden="true" />
                                     </div>
                                 @endif
                                 <div class="min-w-0 flex-1">
-                                    <h4 class="text-xs font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors truncate">{{ $destination->name }}</h4>
+                                    <h4 class="truncate text-xs font-bold text-ota-ink transition-colors group-hover:text-travel-primary">{{ $destination->name }}</h4>
                                     @if(filled($destination->location))
-                                        <p class="mt-0.5 text-[11px] text-slate-500 truncate flex items-center gap-1">
-                                            <x-lucide-map-pin class="h-3 w-3 shrink-0 text-slate-400" aria-hidden="true" />
+                                        <p class="mt-0.5 flex items-center gap-1 truncate text-[11px] text-ota-muted">
+                                            <x-tabler-map-pin class="size-3 shrink-0 text-ota-muted" aria-hidden="true" />
                                             <span>{{ $destination->location }}</span>
                                         </p>
                                     @endif
                                 </div>
-                                <x-lucide-chevron-right class="h-4 w-4 text-slate-300 group-hover:translate-x-1 group-hover:text-blue-600 transition-all shrink-0" aria-hidden="true" />
+                                <x-tabler-chevron-right class="size-4 shrink-0 text-ota-muted transition-transform group-hover:translate-x-0.5 group-hover:text-travel-primary" aria-hidden="true" />
                             </a>
                         @endforeach
                     </div>
                 </div>
 
-                <a href="{{ route('destination.index', ['locale' => $locale]) }}" class="mt-4 text-center rounded-xl bg-slate-50 py-2.5 text-xs font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors block border border-slate-200/60">
-                    {{ __('frontend.mega_menu.explore_all_destinations') }} &rarr;
+                <a href="{{ route('destination.index', ['locale' => $locale]) }}" class="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-ota-border bg-ota-canvas py-2.5 text-xs font-bold text-ota-ink transition-colors hover:border-travel-primary/30 hover:bg-travel-tint hover:text-travel-primary">
+                    <span>{{ __('frontend.mega_menu.explore_all_destinations') }}</span>
+                    <x-tabler-arrow-right class="size-3.5" aria-hidden="true" />
                 </a>
             </div>
         </div>
