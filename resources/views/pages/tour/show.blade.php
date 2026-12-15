@@ -54,7 +54,7 @@
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 @endphp
 
-<x-layouts::app :title="$seoTitle" :meta-description="$seoDescription" :og-image="$coverUrl" :schema-json="$schemaJson" :$canonicalUrl :$alternateUrls breadcrumb-name="tour.show" :breadcrumb-parameters="[$locale, $tour]">
+<x-layouts::app :title="$seoTitle" :meta-description="$seoDescription" :og-image="$coverUrl" :schema-json="$schemaJson" :$canonicalUrl :$alternateUrls :show-floating-whatsapp="false" breadcrumb-name="tour.show" :breadcrumb-parameters="[$locale, $tour]">
     <article class="bg-ota-surface">
         <header class="relative isolate min-h-[380px] overflow-hidden bg-ota-ink text-white sm:min-h-[420px]">
             @if($coverUrl)
@@ -146,7 +146,23 @@
         </section>
 
         @if($destinationHighlights->isNotEmpty())
-            <section class="border-b border-ota-border bg-ota-canvas py-10 sm:py-12" aria-labelledby="destination-highlights-heading">
+            @php
+                $destinationTotal = $destinationHighlights->count();
+                $showAllLabel = match ($locale) {
+                    'id', 'ms' => "Lihat semua ({$destinationTotal})",
+                    default => "Show all ({$destinationTotal})",
+                };
+                $showLessLabel = match ($locale) {
+                    'id' => 'Tampilkan lebih sedikit',
+                    'ms' => 'Tunjukkan sedikit',
+                    default => 'Show less',
+                };
+            @endphp
+            <section
+                x-data="{ showAllDestinations: false }"
+                class="border-b border-ota-border bg-ota-canvas py-10 sm:py-12"
+                aria-labelledby="destination-highlights-heading"
+            >
                 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div class="max-w-2xl">
                         <h2 id="destination-highlights-heading" class="text-xl font-extrabold tracking-tight text-ota-ink sm:text-2xl">
@@ -155,14 +171,34 @@
                         <p class="mt-1.5 text-sm leading-6 text-ota-body">{{ __('frontend.tour.show.destinations.description') }}</p>
                     </div>
 
-                    <div class="mt-6 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                    <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                         @foreach($destinationHighlights as $destination)
                             <x-ui.destination-highlight-card
                                 :$destination
                                 data-tour-destination-id="{{ $destination->id }}"
+                                :x-show="$loop->index >= 8 ? 'showAllDestinations' : null"
+                                :x-cloak="$loop->index >= 8"
                             />
                         @endforeach
                     </div>
+
+                    @if($destinationTotal > 8)
+                        <div class="mt-6 flex justify-center sm:justify-start">
+                            <button
+                                type="button"
+                                @click="showAllDestinations = !showAllDestinations"
+                                :aria-expanded="showAllDestinations"
+                                class="inline-flex items-center gap-1.5 rounded-xl border border-ota-border bg-ota-surface px-4 py-2 text-sm font-semibold text-ota-ink transition hover:border-travel-primary/40 hover:bg-ota-subtle hover:text-travel-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-travel-primary"
+                            >
+                                <span x-text="showAllDestinations ? @js($showLessLabel) : @js($showAllLabel)">{{ $showAllLabel }}</span>
+                                <x-tabler-chevron-down
+                                    class="size-4 transition-transform duration-200"
+                                    x-bind:class="{ 'rotate-180': showAllDestinations }"
+                                    aria-hidden="true"
+                                />
+                            </button>
+                        </div>
+                    @endif
                 </div>
             </section>
         @endif
