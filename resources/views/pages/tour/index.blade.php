@@ -5,8 +5,8 @@
 @endphp
 
 <x-layouts::app seo-page="tour_index" :title="$seoTitle" :meta-description="$seoDescription" :$canonicalUrl :$alternateUrls breadcrumb-name="tour.index" :breadcrumb-parameters="[$locale]">
-    <div class="border-b border-slate-200 bg-white">
-        <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+    <div class="border-b border-ota-border bg-ota-surface">
+        <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
             <x-ui.breadcrumbs name="tour.index" :parameters="[$locale]" />
         </div>
     </div>
