@@ -544,6 +544,10 @@ return [
         ],
         'package' => [
             'pricing_nav' => 'Harga',
+            'vehicles_nav' => 'Armada',
+            'vehicles_title' => 'Armada & transportasi paket',
+            'vehicles_description' => 'Pilihan armada kendaraan yang disiapkan untuk melayani perjalanan paket ini.',
+            'mobile_cta' => 'Hitung & Pesan',
             'tier' => 'Tier',
             'tier_count' => ':count pilihan',
             'itinerary_days' => 'Itinerary',

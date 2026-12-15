@@ -540,6 +540,10 @@ return [
         ],
         'package' => [
             'pricing_nav' => 'Pricing',
+            'vehicles_nav' => 'Vehicles',
+            'vehicles_title' => 'Package vehicles & transport',
+            'vehicles_description' => 'Private vehicles arranged to serve this tour package.',
+            'mobile_cta' => 'Estimate & Book',
             'tier' => 'Tier',
             'tier_count' => ':count option|:count options',
             'itinerary_days' => 'Itinerary',

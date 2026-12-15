@@ -35,15 +35,14 @@
     $gridClass = match (true) {
         $isCompact => 'grid-cols-1',
         $previewCount === 1 => 'grid-cols-1',
-        $previewCount >= 5 => 'grid-cols-2 md:grid-cols-4',
-        default => 'grid-cols-2',
+        $previewCount >= 5 => 'grid-cols-1 md:grid-cols-4',
+        default => 'grid-cols-1 md:grid-cols-2',
     };
 
     $heightClass = match (true) {
         $isCompact => 'h-auto',
-        $previewCount === 1 => 'h-[18rem] sm:h-[24rem] md:h-[32rem]',
-        $previewCount <= 2 => 'h-[18rem] sm:h-[22rem] md:h-[28rem]',
-        default => 'h-auto md:h-[28rem]',
+        $previewCount === 1 => 'h-auto md:h-[28rem]',
+        default => 'h-auto md:h-[26rem]',
     };
 
     $tileClass = function (int $index, int $count) use ($isCompact): string {
@@ -55,19 +54,21 @@
             return 'aspect-[16/10] md:aspect-auto';
         }
 
+        $mobileVisibility = $index > 0 ? 'hidden md:block ' : '';
+
         if ($count === 2) {
-            return 'aspect-square md:aspect-auto';
+            return $mobileVisibility.'aspect-[16/10] md:aspect-auto';
         }
 
         if ($count === 3 && $index === 0) {
-            return 'col-span-2 aspect-[16/9] md:aspect-auto';
+            return $mobileVisibility.'aspect-[16/10] md:col-span-2 md:aspect-auto';
         }
 
         if ($count >= 5 && $index === 1) {
-            return 'aspect-square md:col-span-2 md:row-span-2 md:aspect-auto';
+            return $mobileVisibility.'aspect-[16/10] md:col-span-2 md:row-span-2 md:aspect-auto';
         }
 
-        return 'aspect-square md:aspect-auto';
+        return $mobileVisibility.'aspect-[16/10] md:aspect-auto';
     };
 @endphp
 
@@ -99,11 +100,11 @@
         @keydown.arrow-right.window="isOpen && next()"
         @keydown.arrow-left.window="isOpen && previous()"
     >
-        <div class="grid {{ $heightClass }} {{ $gridClass }} auto-rows-fr {{ $isCompact ? 'gap-0' : 'gap-3 md:gap-4' }}">
+        <div class="grid {{ $heightClass }} {{ $gridClass }} auto-rows-fr {{ $isCompact ? 'gap-0' : 'gap-3' }}">
             @foreach($previewImages as $image)
                 <button
                     type="button"
-                    class="group relative block overflow-hidden {{ $isCompact ? 'rounded-lg bg-slate-900' : 'rounded-2xl bg-slate-100 shadow-sm' }} {{ $tileClass($loop->index, $previewCount) }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                    class="group relative block overflow-hidden {{ $isCompact ? 'rounded-xl bg-ota-ink' : 'rounded-xl bg-ota-subtle' }} {{ $tileClass($loop->index, $previewCount) }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-travel-primary"
                     @click="open({{ $loop->index }})"
                     aria-label="{{ $galleryLabel }}: {{ $image['alt'] }}"
                 >
@@ -115,17 +116,22 @@
                     >
 
                     @if($isCompact)
-                        <span class="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/25 to-transparent" aria-hidden="true"></span>
+                        <span class="absolute inset-0 bg-linear-to-t from-ota-ink/90 via-ota-ink/25 to-transparent" aria-hidden="true"></span>
                         <span class="absolute inset-x-0 bottom-0 flex items-center gap-1.5 p-3 text-left text-xs font-bold leading-5 text-white sm:text-sm">
-                            <x-lucide-map-pin class="h-3.5 w-3.5 shrink-0 text-blue-300" aria-hidden="true" />
+                            <x-tabler-map-pin class="size-3.5 shrink-0 text-[#88CFD0]" aria-hidden="true" />
                             <span class="line-clamp-2">{{ $image['caption'] ?: $image['alt'] }}</span>
+                        </span>
+                    @elseif($loop->first && $totalImages > 1)
+                        <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-ota-ink/85 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-xs md:hidden">
+                            <x-tabler-photo class="size-4" aria-hidden="true" />
+                            <span>{{ $totalImages }}</span>
                         </span>
                     @endif
 
-                    @if($totalImages > 5 && $loop->index === 4)
-                        <span class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/65 text-white">
-                            <x-lucide-images class="h-7 w-7" aria-hidden="true" />
-                            <span class="text-2xl font-extrabold tracking-normal">{{ $totalImages }}+</span>
+                    @if(!$isCompact && $totalImages > 5 && $loop->index === 4)
+                        <span class="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-ota-ink/65 text-white">
+                            <x-tabler-photo class="size-6" aria-hidden="true" />
+                            <span class="text-xl font-extrabold tracking-normal">+{{ $totalImages - 5 }}</span>
                         </span>
                     @endif
                 </button>
@@ -136,7 +142,7 @@
             x-cloak
             x-show="isOpen"
             x-transition.opacity
-            class="fixed inset-0 z-[80] bg-slate-950/95 px-4 py-5 sm:px-6"
+            class="fixed inset-0 z-[80] bg-ota-ink/95 px-4 py-5 sm:px-6"
             role="dialog"
             aria-modal="true"
             aria-label="{{ $galleryLabel }}"
@@ -149,49 +155,43 @@
                         <span class="ml-3 hidden text-white/70 sm:inline" x-text="images[currentIndex]?.caption || images[currentIndex]?.alt"></span>
                     </p>
 
-                    <x-ui::button
+                    <button
                         type="button"
-                        variant="inverse"
-                        size="icon"
-                        class="size-10 rounded-full"
                         @click="close()"
                         aria-label="Close gallery"
+                        class="grid size-10 place-items-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20"
                     >
-                        <x-slot:icon><x-lucide-x /></x-slot:icon>
+                        <x-tabler-x class="size-5" aria-hidden="true" />
                         <span class="sr-only">Close gallery</span>
-                    </x-ui::button>
+                    </button>
                 </div>
 
                 <div class="relative flex min-h-0 flex-1 items-center justify-center">
-                    <x-ui::button
+                    <button
                         type="button"
-                        variant="inverse"
-                        size="icon"
-                        class="absolute left-0 top-1/2 z-10 -translate-y-1/2 rounded-full"
                         @click="previous()"
                         aria-label="Previous image"
+                        class="absolute left-0 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-ota-ink/60 text-white transition-colors hover:bg-ota-ink"
                     >
-                        <x-slot:icon><x-lucide-chevron-left /></x-slot:icon>
+                        <x-tabler-chevron-left class="size-5" aria-hidden="true" />
                         <span class="sr-only">Previous image</span>
-                    </x-ui::button>
+                    </button>
 
                     <img
                         x-bind:src="images[currentIndex]?.src"
                         x-bind:alt="images[currentIndex]?.alt"
-                        class="max-h-full max-w-full rounded-2xl object-contain shadow-2xl shadow-black/40"
+                        class="max-h-full max-w-full rounded-xl object-contain shadow-2xl shadow-black/40"
                     >
 
-                    <x-ui::button
+                    <button
                         type="button"
-                        variant="inverse"
-                        size="icon"
-                        class="absolute right-0 top-1/2 z-10 -translate-y-1/2 rounded-full"
                         @click="next()"
                         aria-label="Next image"
+                        class="absolute right-0 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-ota-ink/60 text-white transition-colors hover:bg-ota-ink"
                     >
-                        <x-slot:icon><x-lucide-chevron-right /></x-slot:icon>
+                        <x-tabler-chevron-right class="size-5" aria-hidden="true" />
                         <span class="sr-only">Next image</span>
-                    </x-ui::button>
+                    </button>
                 </div>
 
                 <div class="mx-auto flex max-w-full gap-2 overflow-x-auto pb-1">

@@ -540,6 +540,10 @@ return [
         ],
         'package' => [
             'pricing_nav' => 'Harga',
+            'vehicles_nav' => 'Kenderaan',
+            'vehicles_title' => 'Kenderaan & pengangkutan pakej',
+            'vehicles_description' => 'Pilihan kenderaan persendirian yang disediakan untuk pakej ini.',
+            'mobile_cta' => 'Anggaran & Tempah',
             'tier' => 'Tier',
             'tier_count' => ':count pilihan',
             'itinerary_days' => 'Itinerari',
