@@ -8,13 +8,9 @@
 
     $statusCode = (int) ($statusCode ?? 500);
     $isServerError = $statusCode >= 500;
-    $statusFamily = $isServerError ? '5xx' : '4xx';
 
     $copy = [
         'id' => [
-            'eyebrow' => 'Halaman tersesat',
-            'support' => 'Butuh bantuan cepat?',
-            'support_text' => 'Tim kami bisa membantu lewat kanal resmi jika Anda sedang mencari paket atau itinerary tertentu.',
             'home' => 'Kembali ke Beranda',
             'tour' => 'Lihat Paket Tour',
             'blog' => 'Baca Panduan',
@@ -32,9 +28,6 @@
             ],
         ],
         'en' => [
-            'eyebrow' => 'Page off route',
-            'support' => 'Need quick help?',
-            'support_text' => 'Our team can help through the official contact channel if you are looking for a specific trip or itinerary.',
             'home' => 'Back to Home',
             'tour' => 'Browse Tours',
             'blog' => 'Read Guides',
@@ -52,9 +45,6 @@
             ],
         ],
         'ms' => [
-            'eyebrow' => 'Halaman tersasar',
-            'support' => 'Perlukan bantuan segera?',
-            'support_text' => 'Pasukan kami boleh membantu melalui saluran rasmi jika anda mencari pakej atau itinerary tertentu.',
             'home' => 'Kembali ke Utama',
             'tour' => 'Lihat Pakej Tour',
             'blog' => 'Baca Panduan',
@@ -81,6 +71,7 @@
     $tourUrl = route('tour.index', ['locale' => $locale]);
     $blogUrl = route('blog.index', ['locale' => $locale]);
     $contactUrl = route('contact.index', ['locale' => $locale]);
+    $illustrationPath = $isServerError ? 'images/errors/error-500.png' : 'images/errors/error-404.png';
 @endphp
 
 <!DOCTYPE html>
@@ -90,107 +81,101 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, follow">
     <title>{{ $statusCode }} | Baharsyah Jelajah</title>
+    <link rel="icon" href="{{ asset('images/favicon.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css'])
 </head>
-<body class="min-h-screen bg-slate-950 font-sans text-white antialiased">
-    <main class="relative isolate min-h-screen overflow-hidden">
-        <div class="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_18%_18%,rgba(37,99,235,0.38),transparent_28%),radial-gradient(circle_at_85%_18%,rgba(34,197,94,0.28),transparent_24%),linear-gradient(135deg,#020617_0%,#0f172a_48%,#082f49_100%)]"></div>
-        <div class="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,0.055)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.055)_1px,transparent_1px)] bg-[size:54px_54px] opacity-40"></div>
-        <div class="absolute left-0 top-0 -z-10 h-48 w-full bg-gradient-to-b from-white/10 to-transparent"></div>
+<body class="flex min-h-screen flex-col bg-ota-canvas font-sans text-ota-ink antialiased selection:bg-travel-tint selection:text-travel-primary">
+    <header class="border-b border-ota-border bg-ota-surface">
+        <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+            <a href="{{ $homeUrl }}" class="inline-flex rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-travel-primary" aria-label="Baharsyah Jelajah">
+                <img src="{{ asset('images/logo-baharsyah-jelajah.webp') }}" alt="Baharsyah Jelajah" width="160" height="40" class="h-9 w-auto">
+            </a>
 
-        <section class="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-8 sm:px-6 lg:px-8">
-            <header class="flex items-center justify-between gap-4">
-                <a href="{{ $homeUrl }}" class="inline-flex rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300" aria-label="Baharsyah Jelajah Home">
-                    <img src="{{ asset('images/logo-baharsyah-jelajah.webp') }}" alt="Baharsyah Jelajah" width="176" height="44" class="h-11 w-auto brightness-0 invert">
-                </a>
+            <span class="rounded-lg border border-ota-border bg-ota-canvas px-3 py-1.5 text-xs font-bold text-ota-muted">
+                Error {{ $statusCode }}
+            </span>
+        </div>
+    </header>
 
-                <span class="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-blue-100">
-                    {{ $statusCode }} {{ $statusFamily }}
-                </span>
-            </header>
+    <main class="flex flex-1 items-center justify-center px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div class="w-full max-w-5xl overflow-hidden rounded-2xl border border-ota-border bg-ota-surface shadow-sm">
+            <div class="h-[3px] w-full bg-[linear-gradient(90deg,#7976E0_0%,#83B2D5_45%,#88CFD0_75%,#B48ECB_100%)]" aria-hidden="true"></div>
 
-            <div class="grid flex-1 items-center gap-10 py-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:py-20">
-                <div class="max-w-3xl">
-                    <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-blue-100 backdrop-blur">
-                        <span class="h-2 w-2 rounded-full {{ $isServerError ? 'bg-amber-300' : 'bg-emerald-300' }}" aria-hidden="true"></span>
-                        {{ $localized['eyebrow'] }}
+            <div class="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+                <div>
+                    <p class="text-xs font-bold text-travel-primary">
+                        {{ $statusCode }} &middot; {{ $message['label'] }}
                     </p>
 
-                    <p class="mt-8 text-8xl font-black leading-none tracking-normal text-white sm:text-9xl">
-                        {{ $statusCode }}
-                    </p>
-                    <p class="mt-5 text-sm font-bold uppercase tracking-widest text-blue-200">
-                        {{ $message['label'] }}
-                    </p>
-                    <h1 class="mt-4 max-w-3xl text-4xl font-extrabold tracking-normal text-balance text-white sm:text-5xl lg:text-6xl">
+                    <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-ota-ink sm:text-3xl">
                         {{ $message['title'] }}
                     </h1>
-                    <p class="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+
+                    <p class="mt-3 max-w-xl text-sm leading-7 text-ota-body sm:text-base">
                         {{ $message['description'] }}
                     </p>
 
-                    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                        <a href="{{ $homeUrl }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
-                            <x-lucide-home class="h-4 w-4" aria-hidden="true" />
-                            {{ $localized['home'] }}
+                    <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                        <a href="{{ $homeUrl }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-travel-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-travel-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-travel-primary">
+                            <x-tabler-home class="size-4" aria-hidden="true" />
+                            <span>{{ $localized['home'] }}</span>
                         </a>
 
                         @if($isServerError)
-                            <a href="{{ url()->current() }}" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-bold text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
-                                <x-lucide-refresh-cw class="h-4 w-4" aria-hidden="true" />
-                                {{ $localized['reload'] }}
+                            <a href="{{ url()->current() }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-ota-border bg-ota-surface px-5 py-3 text-sm font-bold text-ota-ink transition-colors hover:bg-ota-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-travel-primary">
+                                <x-tabler-refresh class="size-4" aria-hidden="true" />
+                                <span>{{ $localized['reload'] }}</span>
                             </a>
                         @else
-                            <a href="{{ $tourUrl }}" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-bold text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
-                                <x-lucide-map class="h-4 w-4" aria-hidden="true" />
-                                {{ $localized['tour'] }}
+                            <a href="{{ $tourUrl }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-ota-border bg-ota-surface px-5 py-3 text-sm font-bold text-ota-ink transition-colors hover:bg-ota-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-travel-primary">
+                                <x-tabler-map-2 class="size-4" aria-hidden="true" />
+                                <span>{{ $localized['tour'] }}</span>
                             </a>
                         @endif
                     </div>
                 </div>
 
-                <aside class="rounded-2xl border border-white/15 bg-white/10 p-5 shadow-2xl shadow-slate-950/30 backdrop-blur-xl sm:p-6">
-                    <div class="rounded-xl border border-white/10 bg-slate-950/40 p-5">
-                        <div class="flex items-start gap-4">
-                            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-blue-400/15 text-blue-100">
-                                <x-lucide-compass class="h-5 w-5" aria-hidden="true" />
-                            </span>
-                            <div>
-                                <h2 class="text-lg font-extrabold text-white">{{ $localized['support'] }}</h2>
-                                <p class="mt-2 text-sm leading-7 text-slate-300">{{ $localized['support_text'] }}</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <nav class="mt-4 grid gap-3" aria-label="Error recovery navigation">
-                        <a href="{{ $tourUrl }}" class="group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/8 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
-                            <span class="inline-flex items-center gap-3">
-                                <x-lucide-map class="h-4 w-4 text-blue-200" aria-hidden="true" />
-                                {{ $localized['tour'] }}
-                            </span>
-                            <x-lucide-arrow-right class="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                        </a>
-
-                        <a href="{{ $blogUrl }}" class="group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/8 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
-                            <span class="inline-flex items-center gap-3">
-                                <x-lucide-file-text class="h-4 w-4 text-emerald-200" aria-hidden="true" />
-                                {{ $localized['blog'] }}
-                            </span>
-                            <x-lucide-arrow-right class="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                        </a>
-
-                        <a href="{{ $contactUrl }}" class="group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/8 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
-                            <span class="inline-flex items-center gap-3">
-                                <x-lucide-message-circle class="h-4 w-4 text-amber-200" aria-hidden="true" />
-                                {{ $localized['contact'] }}
-                            </span>
-                            <x-lucide-arrow-right class="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                        </a>
-                    </nav>
-                </aside>
+                <div class="overflow-hidden rounded-xl border border-ota-border/70 bg-ota-canvas p-4">
+                    <img
+                        src="{{ asset($illustrationPath) }}"
+                        alt="{{ $message['label'] }}"
+                        width="640"
+                        height="480"
+                        class="mx-auto aspect-[4/3] w-full max-w-sm rounded-lg object-contain"
+                    >
+                </div>
             </div>
-        </section>
+
+            <nav class="grid divide-y divide-ota-border border-t border-ota-border bg-ota-canvas/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0" aria-label="Error recovery navigation">
+                <a href="{{ $tourUrl }}" class="group flex items-center justify-between gap-3 px-6 py-4 text-sm font-semibold text-ota-body transition-colors hover:bg-ota-subtle hover:text-travel-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-travel-primary">
+                    <span class="inline-flex items-center gap-2.5">
+                        <x-tabler-map-2 class="size-4 text-travel-primary" aria-hidden="true" />
+                        <span>{{ $localized['tour'] }}</span>
+                    </span>
+                    <x-tabler-chevron-right class="size-4 text-ota-muted transition-transform group-hover:translate-x-0.5 group-hover:text-travel-primary" aria-hidden="true" />
+                </a>
+
+                <a href="{{ $blogUrl }}" class="group flex items-center justify-between gap-3 px-6 py-4 text-sm font-semibold text-ota-body transition-colors hover:bg-ota-subtle hover:text-travel-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-travel-primary">
+                    <span class="inline-flex items-center gap-2.5">
+                        <x-tabler-article class="size-4 text-travel-secondary" aria-hidden="true" />
+                        <span>{{ $localized['blog'] }}</span>
+                    </span>
+                    <x-tabler-chevron-right class="size-4 text-ota-muted transition-transform group-hover:translate-x-0.5 group-hover:text-travel-primary" aria-hidden="true" />
+                </a>
+
+                <a href="{{ $contactUrl }}" class="group flex items-center justify-between gap-3 px-6 py-4 text-sm font-semibold text-ota-body transition-colors hover:bg-ota-subtle hover:text-travel-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-travel-primary">
+                    <span class="inline-flex items-center gap-2.5">
+                        <x-tabler-message-circle class="size-4 text-travel-primary" aria-hidden="true" />
+                        <span>{{ $localized['contact'] }}</span>
+                    </span>
+                    <x-tabler-chevron-right class="size-4 text-ota-muted transition-transform group-hover:translate-x-0.5 group-hover:text-travel-primary" aria-hidden="true" />
+                </a>
+            </nav>
+        </div>
     </main>
 </body>
 </html>
