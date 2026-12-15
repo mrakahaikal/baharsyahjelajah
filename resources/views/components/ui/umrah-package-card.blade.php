@@ -8,41 +8,50 @@
 @php
     $departure = $package->upcomingDepartures->first();
     $isLimited = $departure && ($departure->status === 'nearly_full' || $departure->quota_sisa <= 10);
-    $message = __('umrah.whatsapp', ['package' => $package->name]);
-    $consultUrl = filled($whatsappNumber)
-        ? 'https://wa.me/'.$whatsappNumber.'?text='.urlencode($message)
-        : route('contact.index', ['locale' => $locale]);
     $detailUrl = route('umroh.show', [
         'locale' => $locale,
         'umrah' => $package->localizedSlug($locale),
     ]);
 @endphp
 
-<article {{ $attributes->merge(['class' => 'group flex h-full flex-col overflow-hidden rounded-lg border '.($dark ? 'border-white/12 bg-white/6 text-white' : 'border-slate-200 bg-white text-slate-950 shadow-sm')]) }}>
-    <div class="relative aspect-[4/3] overflow-hidden bg-neutral-900">
-        <img src="{{ $package->thumbnail_url }}" alt="{{ $package->name }}" width="720" height="540" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
-        <div class="absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-transparent"></div>
-        <span class="absolute left-4 top-4 rounded-full border border-amber-300/30 bg-black/70 px-3 py-1 text-xs font-bold uppercase text-amber-200 backdrop-blur-sm">
-            {{ __('umrah.types.'.$package->package_type) }}
+<article {{ $attributes->merge(['class' => 'group flex h-full flex-col overflow-hidden rounded-xl border border-ota-border bg-ota-surface text-ota-ink shadow-2xs transition-shadow duration-200 hover:shadow-md']) }}>
+    <div class="h-1 w-full bg-umrah-gold-bright"></div>
+
+    <a href="{{ $detailUrl }}" class="relative block aspect-[16/10] overflow-hidden bg-umrah-primary focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-umrah-gold-bright">
+        <img src="{{ $package->thumbnail_url }}" alt="{{ $package->name }}" width="720" height="450" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+        <div class="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent"></div>
+        <span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-md bg-umrah-primary/80 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs">
+            <x-tabler-building-mosque class="size-3.5 text-umrah-gold-bright" aria-hidden="true" />
+            <span>{{ __('umrah.card.days', ['count' => $package->duration_days]) }}</span>
         </span>
-        <span class="absolute bottom-4 left-4 inline-flex items-center gap-1.5 text-xs font-semibold text-white">
-            <x-lucide-moon-star class="h-4 w-4 text-amber-300" aria-hidden="true" />
-            {{ __('umrah.card.days', ['count' => $package->duration_days]) }}
-        </span>
-    </div>
+    </a>
 
     <div class="flex flex-1 flex-col p-5">
-        <h3 class="line-clamp-2 text-lg font-bold">
-            <a href="{{ $detailUrl }}" class="transition-colors hover:text-amber-600 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500">{{ $package->name }}</a>
+        <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md bg-umrah-gold-tint px-2.5 py-0.5 text-[11px] font-bold text-umrah-gold-text">
+                {{ __('umrah.types.'.$package->package_type) }}
+            </span>
+
+            @if($departure)
+                <span class="rounded-md px-2 py-0.5 text-[11px] font-bold {{ $isLimited ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700' }}">
+                    {{ $isLimited ? __('umrah.card.limited') : __('umrah.card.available') }}
+                </span>
+            @endif
+        </div>
+
+        <h3 class="mt-2.5 line-clamp-2 text-base font-extrabold leading-snug text-ota-ink">
+            <a href="{{ $detailUrl }}" class="transition-colors hover:text-umrah-gold-text focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-umrah-gold-bright">
+                {{ $package->name }}
+            </a>
         </h3>
 
-        <dl class="mt-5 grid gap-3 text-sm">
-            <div class="flex items-start justify-between gap-4 border-b pb-3 {{ $dark ? 'border-white/10' : 'border-slate-100' }}">
-                <dt class="inline-flex items-center gap-2 {{ $dark ? 'text-neutral-400' : 'text-slate-500' }}">
-                    <x-lucide-calendar-days class="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
-                    {{ __('umrah.card.departure') }}
+        <dl class="mt-3.5 space-y-2 rounded-lg bg-ota-canvas p-3 text-xs text-ota-body">
+            <div class="flex items-center justify-between gap-3">
+                <dt class="inline-flex items-center gap-1.5 text-ota-muted">
+                    <x-tabler-calendar-event class="size-4 shrink-0 text-umrah-gold-text" aria-hidden="true" />
+                    <span>{{ __('umrah.card.departure') }}</span>
                 </dt>
-                <dd class="text-right font-semibold">
+                <dd class="text-right font-bold text-ota-ink">
                     @if($package->package_type === 'private')
                         {{ __('umrah.card.private_departure') }}
                     @elseif($departure)
@@ -53,45 +62,37 @@
                 </dd>
             </div>
 
-            @if($package->airline)
-                <div class="flex items-start justify-between gap-4">
-                    <dt class="{{ $dark ? 'text-neutral-400' : 'text-slate-500' }}">{{ __('umrah.card.airline') }}</dt>
-                    <dd class="text-right font-semibold">{{ $package->airline }}</dd>
-                </div>
-            @endif
-
             @if($package->hotel_makkah)
-                <div class="flex items-start justify-between gap-4">
-                    <dt class="{{ $dark ? 'text-neutral-400' : 'text-slate-500' }}">{{ __('umrah.card.hotel') }}</dt>
-                    <dd class="line-clamp-1 text-right font-semibold">{{ $package->hotel_makkah }}</dd>
+                <div class="flex items-center justify-between gap-3">
+                    <dt class="inline-flex items-center gap-1.5 text-ota-muted">
+                        <x-tabler-bed class="size-4 shrink-0 text-umrah-gold-text" aria-hidden="true" />
+                        <span>{{ __('umrah.card.hotel') }}</span>
+                    </dt>
+                    <dd class="line-clamp-1 text-right font-semibold text-ota-ink">{{ $package->hotel_makkah }}</dd>
+                </div>
+            @elseif($package->airline)
+                <div class="flex items-center justify-between gap-3">
+                    <dt class="inline-flex items-center gap-1.5 text-ota-muted">
+                        <x-tabler-plane-departure class="size-4 shrink-0 text-umrah-gold-text" aria-hidden="true" />
+                        <span>{{ __('umrah.card.airline') }}</span>
+                    </dt>
+                    <dd class="line-clamp-1 text-right font-semibold text-ota-ink">{{ $package->airline }}</dd>
                 </div>
             @endif
         </dl>
 
-        <div class="mt-auto pt-6">
-            <div class="flex items-end justify-between gap-4">
-                <div>
-                    <p class="text-[11px] font-bold uppercase {{ $dark ? 'text-neutral-400' : 'text-slate-400' }}">{{ __('umrah.card.start_from') }}</p>
-                    <p class="mt-1 text-xl font-extrabold {{ $dark ? 'text-amber-300' : 'text-amber-700' }}">{{ $package->formatted_price }}</p>
-                </div>
-                @if($departure)
-                    <span class="rounded-full px-2.5 py-1 text-[11px] font-bold {{ $isLimited ? 'bg-amber-400/15 text-amber-600 '.($dark ? 'text-amber-200' : '') : 'bg-emerald-400/15 text-emerald-700 '.($dark ? 'text-emerald-300' : '') }}">
-                        {{ $isLimited ? __('umrah.card.limited') : __('umrah.card.available') }}
-                    </span>
-                @endif
+        <div class="mt-auto flex items-center justify-between gap-3 border-t border-ota-border pt-4">
+            <div>
+                <p class="text-[11px] text-ota-muted">{{ __('umrah.card.start_from') }}</p>
+                <p class="tabular-nums text-lg font-extrabold text-umrah-primary">{{ $package->formatted_price }}</p>
             </div>
 
-            <x-ui::button tag="a" href="{{ $detailUrl }}" :variant="$dark ? 'gold' : 'primary'" class="mt-5 w-full {{ $dark ? '' : 'hover:bg-amber-700' }}">
-                {{ __('umrah.card.details') }}
-                <x-slot:trailingIcon><x-lucide-arrow-right /></x-slot:trailingIcon>
-            </x-ui::button>
-
             <a
-                href="{{ $consultUrl }}"
-                @if(filled($whatsappNumber)) target="_blank" rel="noopener" @endif
-                class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md py-2 text-sm font-bold {{ $dark ? 'text-amber-200 hover:text-white' : 'text-amber-700 hover:text-amber-800' }} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500">
-                <x-lucide-message-circle class="h-4 w-4" aria-hidden="true" />
-                {{ __('umrah.card.consult') }}
+                href="{{ $detailUrl }}"
+                class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-umrah-gold-bright px-3.5 py-2 text-xs font-bold text-umrah-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-umrah-gold-bright"
+            >
+                <span>{{ __('umrah.card.details') }}</span>
+                <x-tabler-arrow-right class="size-3.5" aria-hidden="true" />
             </a>
         </div>
     </div>

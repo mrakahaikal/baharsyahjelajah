@@ -12,7 +12,7 @@
     $publishedAt = $post->published_at ?? $post->created_at;
     $excerpt = $post->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($post->content ?? ''), 140);
     $isHorizontal = $layout === 'horizontal';
-    $cardClass = 'group grid min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md';
+    $cardClass = 'group grid min-w-0 overflow-hidden rounded-xl border border-ota-border bg-ota-surface transition-shadow duration-200 hover:shadow-md';
     $cardClass .= $isHorizontal ? ' md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]' : ' grid-rows-[auto_minmax(0,1fr)]';
     $cardClass = $stretch ? $cardClass.' h-full' : $cardClass;
     $resolvedImageHeight = $isHorizontal ? 'h-64 sm:h-80 md:h-full md:min-h-96' : $imageHeight;
@@ -22,7 +22,7 @@
 <article {{ $attributes->merge([
     'class' => $cardClass,
 ]) }}>
-    <a href="{{ $postUrl }}" class="relative block focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-blue-600" aria-label="{{ $post->title }}">
+    <a href="{{ $postUrl }}" class="relative block overflow-hidden bg-ota-subtle focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-travel-primary" aria-label="{{ $post->title }}">
         <x-ui.resilient-image
             :src="$post->cover_image_url"
             :alt="$post->title"
@@ -34,17 +34,17 @@
         />
 
         @if($post->category)
-            <span class="absolute left-4 top-4 rounded-full bg-slate-950/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm">
+            <span class="absolute left-3 top-3 rounded-md bg-ota-ink/90 px-2.5 py-1 text-[11px] font-bold text-white">
                 {{ $post->category->name }}
             </span>
         @endif
     </a>
 
-    <div class="flex min-w-0 flex-col p-5 {{ $featured ? 'sm:p-7' : '' }}">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-400">
+    <div class="flex min-w-0 flex-col p-5 {{ $featured ? 'sm:p-6' : '' }}">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-ota-muted">
             @if($publishedAt)
                 <span class="inline-flex items-center gap-1.5">
-                    <x-lucide-calendar-days class="h-3.5 w-3.5" aria-hidden="true" />
+                    <x-tabler-calendar-event class="size-3.5" aria-hidden="true" />
                     <time datetime="{{ $publishedAt->toDateString() }}">
                         {{ $publishedAt->translatedFormat('d M Y') }}
                     </time>
@@ -59,19 +59,22 @@
             @endif
         </div>
 
-        <h3 class="mt-3 line-clamp-3 font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-600 {{ $featured ? 'text-2xl sm:text-3xl' : 'text-lg' }}">
-            <a href="{{ $postUrl }}" class="focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+        <h3 class="mt-2.5 line-clamp-2 font-extrabold leading-snug text-ota-ink transition-colors group-hover:text-travel-primary {{ $featured ? 'text-xl sm:text-2xl' : 'text-base' }}">
+            <a href="{{ $postUrl }}" class="focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-travel-primary">
                 {{ $post->title }}
             </a>
         </h3>
 
-        <p class="mt-3 text-sm leading-7 text-slate-500 {{ $featured ? 'line-clamp-3' : 'line-clamp-2' }}">
+        <p class="mt-2 text-sm leading-6 text-ota-body {{ $featured ? 'line-clamp-3' : 'line-clamp-2' }}">
             {{ $excerpt }}
         </p>
 
-        <x-ui::button tag="a" href="{{ $postUrl }}" variant="soft" size="sm" class="mt-5 w-fit rounded-full">
-            {{ __('frontend.blog.read_more') }}
-            <x-slot:trailingIcon><x-lucide-arrow-right class="transition-transform duration-200 group-hover:translate-x-1" /></x-slot:trailingIcon>
-        </x-ui::button>
+        <a
+            href="{{ $postUrl }}"
+            class="mt-auto inline-flex w-fit items-center gap-1.5 pt-4 text-sm font-bold text-travel-primary transition-colors hover:text-travel-primary-hover focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-travel-primary"
+        >
+            <span>{{ __('frontend.blog.read_more') }}</span>
+            <x-tabler-arrow-right class="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+        </a>
     </div>
 </article>

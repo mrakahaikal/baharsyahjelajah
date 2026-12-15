@@ -1,28 +1,27 @@
 @props(['countries', 'locale' => app()->getLocale()])
 
 @if($countries->isNotEmpty())
-    <section class="bg-white py-16 sm:py-20" aria-labelledby="featured-countries-heading">
+    <section class="bg-ota-surface py-12 sm:py-16" aria-labelledby="featured-countries-heading">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div class="max-w-2xl">
-                    <p class="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">
-                        <x-lucide-globe-2 class="inline-block h-4 w-4 mr-1.5 align-text-bottom" aria-hidden="true" />
-                        {{ __('country.home.eyebrow') }}
-                    </p>
-                    <h2 id="featured-countries-heading" class="mt-3 text-balance text-3xl font-extrabold text-slate-950 sm:text-4xl">
+                    <h2 id="featured-countries-heading" class="text-balance text-xl font-extrabold tracking-tight text-ota-ink sm:text-2xl">
                         {{ __('country.home.title') }}
                     </h2>
-                    <p class="mt-4 text-sm leading-7 text-slate-500">
+                    <p class="mt-1.5 text-sm leading-6 text-ota-body">
                         {{ __('country.home.subtitle') }}
                     </p>
                 </div>
-                <x-ui::button tag="a" href="{{ route('country.index', ['locale' => $locale]) }}" variant="outline" class="w-full hover:border-blue-600 hover:text-blue-600 sm:w-auto">
-                    {{ __('country.home.view_all') }}
-                    <x-slot:trailingIcon><x-lucide-arrow-right /></x-slot:trailingIcon>
-                </x-ui::button>
+                <a
+                    href="{{ route('country.index', ['locale' => $locale]) }}"
+                    class="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-travel-primary transition-colors hover:text-travel-primary-hover focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-travel-primary"
+                >
+                    <span>{{ __('country.home.view_all') }}</span>
+                    <x-tabler-arrow-right class="size-4" aria-hidden="true" />
+                </a>
             </div>
 
-            <div class="mt-10 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+            <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
                 @foreach($countries as $country)
                     <x-ui.country-bento-card :$country :$locale :is-large="$loop->first" />
                 @endforeach
