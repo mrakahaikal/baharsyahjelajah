@@ -234,5 +234,36 @@ Route::get('/design-system', function () {
     }
 })->name('design-system.index');
 
+Route::get('/preview/oauth-authorize', function (Request $request) {
+    abort_unless(app()->isLocal(), 404);
+
+    return view('oauth.authorize', [
+        'client' => (object) [
+            'id' => '01950000-0000-7000-8000-000000000001',
+            'name' => 'Baharsyah AI Assistant',
+        ],
+        'user' => (object) [
+            'name' => 'Raka Haikal',
+            'email' => 'raka@baharsyahjelajah.com',
+        ],
+        'scopes' => [
+            (object) [
+                'id' => 'tours:read',
+                'description' => 'Membaca katalog paket tour, destinasi, dan jadwal keberangkatan.',
+            ],
+            (object) [
+                'id' => 'umrah:manage',
+                'description' => 'Mengelola paket Umrah, hotel, dan ketersediaan kursi.',
+            ],
+            (object) [
+                'id' => 'articles:write',
+                'description' => 'Membuat dan memperbarui draf artikel panduan perjalanan.',
+            ],
+        ],
+        'request' => $request,
+        'authToken' => 'preview-auth-token',
+    ]);
+})->name('preview.oauth-authorize');
+
 // Fallback login route directing unauthenticated OAuth requests to Filament admin login
 Route::get('/login', fn () => redirect()->route('filament.admin.auth.login'))->name('login');
